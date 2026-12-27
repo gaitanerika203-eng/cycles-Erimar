@@ -1,0 +1,28 @@
+name: ERIMAR Cycles Adapter
+
+on:
+  push:
+    branches: [main, feat/erimar-cycles-api-adapter]
+    paths:
+      - "adapters/erimar-cycles-api/**"
+      - ".github/workflows/erimar-cycles-adapter.yml"
+  pull_request:
+    paths:
+      - "adapters/erimar-cycles-api/**"
+      - ".github/workflows/erimar-cycles-adapter.yml"
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install adapter dependencies
+        run: python -m pip install -r adapters/erimar-cycles-api/requirements.txt
+      - name: Compile Python modules
+        run: python -m py_compile adapters/erimar-cycles-api/app.py adapters/erimar-cycles-api/test_adapter.py
+      - name: Run adapter tests
+        working-directory: adapters/erimar-cycles-api
+        run: python -m unittest -v
