@@ -18,7 +18,7 @@ RUN git clone --filter=blob:none https://github.com/gaitanerika203-eng/cycles-Er
     && git checkout --detach "\${CYCLES_REF}" \
     && git lfs install --skip-repo \
     && make update \
-    && BUILD_CMAKE_ARGS="-DWITH_CYCLES_DEVICE_CUDA=OFF -DWITH_CYCLES_DEVICE_OPTIX=OFF -DWITH_CYCLES_DEVICE_HIP=OFF -DWITH_CYCLES_DEVICE_METAL=OFF -DWITH_CYCLES_DEVICE_ONEAPI=OFF -DWITH_CYCLES_OPENVDB=ON -DWITH_CYCLES_NANOVDB=ON" PARALLEL_JOBS="\${CYCLES_BUILD_JOBS}" make
+    && BUILD_CMAKE_ARGS="-DWITH_CYCLES_DEVICE_CUDA=OFF -DWITH_CYCLES_DEVICE_OPTIX=OFF -DWITH_CYCLES_DEVICE_HIP=OFF" PARALLEL_JOBS="\${CYCLES_BUILD_JOBS}" make
 
 RUN groupadd --system erimar && useradd --system --gid erimar --home-dir /opt/erimar-cycles-api --shell /usr/sbin/nologin erimar
 COPY --chown=erimar:erimar adapters/erimar-cycles-api /opt/erimar-cycles-api
