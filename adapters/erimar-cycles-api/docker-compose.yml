@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  erimar-cycles-api:
+    build:
+      context: ../..
+      dockerfile: adapters/erimar-cycles-api/Dockerfile
+    image: erimar/cycles-api:0.1.0
+    container_name: erimar-cycles-api
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    mem_limit: 10g
+    cpus: 4.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    env_file: .env
+    environment:
+      ERIMAR_CYCLES_DATA_DIR: /var/lib/erimar-cycles
+      ERIMAR_CYCLES_BIN: /opt/cycles-src/install/cycles
+      ERIMAR_CYCLES_DEVICE: CPU
+    ports:
+      # Loopback only. Use an authenticated HTTPS reverse proxy or private tunnel for REA access.
+      - "127.0.0.1:8781:8781"
+    volumes:
+      - erimar-cycles-data:/var/lib/erimar-cycles
+    stop_grace_period: 40s
+
+volumes:
+  erimar-cycles-data:
